@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Coach Eligibility Tool – Internal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #020617;
+      --border: #1e293b;
+      --muted: #94a3b8;
+      --text: #e5e7eb;
+      --accent: #38bdf8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 28px;
+    }
+
+    h1 {
+      font-size: 26px;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    label {
+      font-size: 12px;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      background: #020617;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .checkbox-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .checkbox {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    button {
+      margin-top: 20px;
+      background: var(--accent);
+      color: #020617;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    /* Loading */
+    .loading {
+      text-align: center;
+      padding: 60px 20px;
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+    /* Results */
+    .results-header {
+      margin-bottom: 16px;
+    }
+
+    .instruction {
+      margin-top: 6px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .coach-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .coach-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .coach-name {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: #020617;
+      border: 1px solid var(--border);
+      margin: 4px 4px 0 0;
+    }
+
+    .empty {
+      color: var(--muted);
+      font-size: 15px;
+      padding: 24px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Coach Eligibility Tool</h1>
+    <div class="subtitle">
+      Internal use only. Fill all client requirements → review eligible coaches → suggest 2–3 with slots available.
+    </div>
+
+    <!-- FORM -->
+    <div id="formCard" class="card">
+      <h3>Client Requirements</h3>
+
+      <div class="grid">
+        <div>
+          <label>Gender *</label>
+          <select id="gender">
+            <option value="">Select</option>
+            <option>Male</option>
+            <option>Female</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Preferred Language *</label>
+          <select id="language">
+            <option value="">Select</option>
+            <option>Hindi</option>
+            <option>English</option>
+            <option>Kannada</option>
+            <option>Tamil</option>
+            <option>Telugu</option>
+            <option>Malayalam</option>
+            <option>Punjabi</option>
+            <option>Bengali</option>
+            <option>Assamese</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Special Condition</label>
+          <select id="condition">
+            <option value="">None</option>
+            <option>PCOD</option>
+            <option>Diabetes Management</option>
+            <option>Thyroid</option>
+            <option>Cholesterol</option>
+            <option>Gut Health</option>
+            <option>Postnatal</option>
+            <option>Injury Management</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Dietary Preference</label>
+          <select id="diet">
+            <option value="">Any</option>
+            <option>Veg</option>
+            <option>Non-veg</option>
+            <option>Vegan</option>
+          </select>
+        </div>
+      </div>
+
+      <h4 style="margin-top:22px;">Preferred Coaching Style (select all that apply)</h4>
+      <div class="checkbox-group">
+        <label class="checkbox"><input type="checkbox" value="Caring"> Caring</label>
+        <label class="checkbox"><input type="checkbox" value="Empathetic"> Empathetic</label>
+        <label class="checkbox"><input type="checkbox" value="Flexible"> Flexible</label>
+        <label class="checkbox"><input type="checkbox" value="Friendly"> Friendly</label>
+        <label class="checkbox"><input type="checkbox" value="Strict if needed"> Strict if needed</label>
+        <label class="checkbox"><input type="checkbox" value="Motivating"> Motivating</label>
+        <label class="checkbox"><input type="checkbox" value="Extremely knowledgeable"> Extremely knowledgeable</label>
+      </div>
+
+      <button onclick="submitForm()">Find Eligible Coaches</button>
+    </div>
+
+    <!-- LOADING -->
+    <div id="loading" class="loading" style="display:none;">
+      Matching client requirements with available coaches…
+    </div>
+
+    <!-- RESULTS -->
+    <div id="results" style="display:none;">
+      <div class="results-header">
+        <h3>Eligible Coaches</h3>
+        <div class="instruction">
+          Please suggest <strong>2–3 coaches</strong> from this list who have <strong>slots left for this week</strong>.
+        </div>
+      </div>
+
+      <div id="coachList" class="coach-grid"></div>
+      <div id="empty" class="empty" style="display:none;">
+        No coaches match all selected requirements. Consider relaxing one constraint.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let coaches = [];
+
+    fetch("coaches.json")
+      .then(r => r.json())
+      .then(data => coaches = data);
+
+    function submitForm() {
+      const gender = document.getElementById("gender").value;
+      const language = document.getElementById("language").value;
+
+      if (!gender || !language) {
+        alert("Please fill all mandatory fields.");
+        return;
+      }
+
+      document.getElementById("formCard").style.display = "none";
+      document.getElementById("loading").style.display = "block";
+
+      setTimeout(applyFilters, 900);
+    }
+
+    function applyFilters() {
+      const gender = document.getElementById("gender").value;
+      const language = document.getElementById("language").value;
+      const condition = document.getElementById("condition").value;
+      const diet = document.getElementById("diet").value;
+
+      const selectedStyles = Array.from(
+        document.querySelectorAll('input[type="checkbox"]:checked')
+      ).map(cb => cb.value);
+
+      const filtered = coaches.filter(c =>
+        c.gender === gender &&
+        c.regionLanguageCuisine.includes(language) &&
+        (!condition || c.specialConditions.includes(condition)) &&
+        (!diet || c.dietaryPreferences.includes(diet)) &&
+        (
+          selectedStyles.length === 0 ||
+          selectedStyles.some(s => c.coachingStyles.includes(s))
+        )
+      );
+
+      document.getElementById("loading").style.display = "none";
+      document.getElementById("results").style.display = "block";
+
+      renderResults(filtered);
+    }
+
+    function renderResults(list) {
+      const container = document.getElementById("coachList");
+      const empty = document.getElementById("empty");
+      container.innerHTML = "";
+
+      if (list.length === 0) {
+        empty.style.display = "block";
+        return;
+      }
+
+      empty.style.display = "none";
+
+      list.forEach(c => {
+        const div = document.createElement("div");
+        div.className = "coach-card";
+        div.innerHTML = `
+          <div class="coach-name">${c.name}</div>
+          <div class="meta">${c.gender} • ${c.regionLanguageCuisine.join(", ")}</div>
+          <div>${c.coachingStyles.map(s => `<span class="pill">${s}</span>`).join("")}</div>
+        `;
+        container.appendChild(div);
+      });
+    }
+  </script>
+</body>
+</html>
