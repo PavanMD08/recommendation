@@ -1,0 +1,123 @@
+[
+  {
+    "id": 1,
+    "name": "Varsha",
+    "gender": "Female",
+    "regionLanguageCuisine": ["Tamil", "Kannada"],
+    "specialConditions": ["PCOD", "Muscle Building", "Cholesterol", "Thyroid", "Gut Health", "Postnatal"],
+    "workoutStyle": ["HIIT", "Yoga", "Strength"],
+    "coachingStyles": ["Caring", "Empathetic", "Motivating"],
+    "clientType": "Beginners who are looking for 1 - 2 kg weight loss per month",
+    "dietaryPreferences": ["Veg", "Non-veg", "Vegan"]
+  },
+  {
+    "id": 2,
+    "name": "Suvendu",
+    "gender": "Male",
+    "regionLanguageCuisine": ["Bengali", "Hindi"],
+    "specialConditions": ["Cholesterol", "Thyroid", "Gut Health", "Postnatal"],
+    "workoutStyle": ["Strength"],
+    "coachingStyles": ["Flexible", "Strict if needed"],
+    "clientType": "Client who wants to be pushed",
+    "dietaryPreferences": ["Veg", "Non-veg", "Vegan"]
+  },
+  {
+    "id": 3,
+    "name": "Aishwarya",
+    "gender": "Female",
+    "regionLanguageCuisine": ["Kannada", "Hindi", "Telugu"],
+    "specialConditions": ["PCOD", "Diabetes Management", "Thyroid", "Gut Health", "Postnatal"],
+    "workoutStyle": ["Strength"],
+    "coachingStyles": ["Flexible", "Strict if needed"],
+    "clientType": "Client who wants to be pushed",
+    "dietaryPreferences": ["Veg", "Non-veg", "Vegan"]
+  },
+  {
+    "id": 4,
+    "name": "Ashrith",
+    "gender": "Male",
+    "regionLanguageCuisine": ["Kannada", "Tamil"],
+    "specialConditions": ["Muscle Building", "Injury Management", "Thyroid"],
+    "workoutStyle": ["HIIT", "Strength"],
+    "coachingStyles": ["Flexible", "Strict if needed", "Motivating"],
+    "clientType": "Client who wants to be pushed",
+    "dietaryPreferences": ["Veg", "Non-veg", "Vegan"]
+  },
+  {
+    "id": 5,
+    "name": "Raghu",
+    "gender": "Male",
+    "regionLanguageCuisine": ["Telugu"],
+    "specialConditions": ["PCOD", "Diabetes Management", "Muscle Building", "Postnatal", "Injury Management"],
+    "workoutStyle": ["Strength"],
+    "coachingStyles": ["Extremely knowledgeable", "Strict if needed"],
+    "clientType": "Client who wants to be pushed",
+    "dietaryPreferences": ["Veg", "Non-veg", "Vegan"]
+  },
+  {
+    "id": 6,
+    "name": "Ashwini",
+    "gender": "Female",
+    "regionLanguageCuisine": ["Hindi", "Kannada"],
+    "specialConditions": ["PCOD", "Diabetes Management", "Muscle Building", "Thyroid", "Gut Health", "Postnatal"],
+    "workoutStyle": ["Strength"],
+    "coachingStyles": ["Caring", "Empathetic", "Motivating"],
+    "clientType": "Senior citizens, people who want to tone up or build muscle",
+    "dietaryPreferences": ["Veg", "Non-veg", "Vegan"]
+  },
+  {
+    "id": 7,
+    "name": "Vijay",
+    "gender": "Male",
+    "regionLanguageCuisine": ["Kannada", "Tamil", "Malayalam"],
+    "specialConditions": ["Injury Management", "Thyroid", "Cholesterol"],
+    "workoutStyle": ["HIIT", "Strength"],
+    "coachingStyles": ["Flexible", "Strict if needed"],
+    "clientType": "Client who wants to be pushed",
+    "dietaryPreferences": ["Veg", "Non-veg", "Vegan"]
+  },
+  {
+    "id": 8,
+    "name": "Piyush",
+    "gender": "Male",
+    "regionLanguageCuisine": ["Hindi", "Punjabi"],
+    "specialConditions": ["PCOD", "Cholesterol", "Postnatal"],
+    "workoutStyle": ["Strength"],
+    "coachingStyles": ["Empathetic", "Friendly"],
+    "clientType": "Senior citizens and Beginners",
+    "dietaryPreferences": ["Veg", "Non-veg", "Vegan"]
+  },
+  {
+    "id": 9,
+    "name": "Rohit",
+    "gender": "Male",
+    "regionLanguageCuisine": ["Assamese", "Hindi"],
+    "specialConditions": ["PCOD", "Injury Management", "Gut Health", "Postnatal"],
+    "workoutStyle": ["Strength"],
+    "coachingStyles": ["Extremely knowledgeable", "Friendly"],
+    "clientType": "Client who wants to be pushed",
+    "dietaryPreferences": ["Veg", "Non-veg", "Vegan"]
+  },
+  {
+    "id": 10,
+    "name": "Angie",
+    "gender": "Female",
+    "regionLanguageCuisine": ["Tamil", "Kannada"],
+    "specialConditions": ["PCOD", "Diabetes Management", "Muscle Building", "Injury Management", "Gut Health", "Postnatal"],
+    "workoutStyle": ["Strength"],
+    "coachingStyles": ["Caring", "Empathetic"],
+    "clientType": "Senior citizens, people who want to tone or build muscle",
+    "dietaryPreferences": ["Veg", "Non-veg", "Vegan"]
+  },
+  {
+    "id": 11,
+    "name": "Harish",
+    "gender": "Male",
+    "regionLanguageCuisine": ["Kannada", "Telugu"],
+    "specialConditions": ["Thyroid", "Cholesterol", "Muscle Building"],
+    "workoutStyle": ["Strength"],
+    "coachingStyles": ["Friendly", "Caring"],
+    "clientType": "Beginners who are looking for 1 - 2 kg weight loss per month",
+    "dietaryPreferences": ["Veg", "Non-veg", "Vegan"]
+  }
+]
